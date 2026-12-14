@@ -1,5 +1,5 @@
 [train-data]
-initial-train-folders = [
+initial-train-manifest = [
     "path/to/folder_1",
     "path/to/folder_2"
 ]
