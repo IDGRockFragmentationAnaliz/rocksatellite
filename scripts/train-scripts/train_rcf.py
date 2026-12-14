@@ -57,7 +57,7 @@ def main():
         resume_checkpoint=None,
         checkpoint_folder=PROJECT_ROOT / "save_models" / "rcf",
         epochs=10,
-        crop_size=1024,
+        crop_size=768,
         batch_size=1,
         accumulation_steps=10,
         num_workers=2,
