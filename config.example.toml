@@ -1,7 +1,13 @@
 [train-data]
 initial-train-manifest = [
-    "path/to/folder_1",
-    "path/to/folder_2"
+    "path/to/database_1/manifest.json",
+    "path/to/database_2/manifest.json"
 ]
 initial-checkpoint-rcf = "initial-checkpoint/rcf_bsds500.pth"
-train-manifest = "path/to/train-manifest.lst"
+train-manifest = "D:/Data/train_data/train-manifest.lst"
+
+[tiling]
+size = 1024
+stride = 512
+min-valid-fraction = 0.5
+min-edge-pixels = 1
