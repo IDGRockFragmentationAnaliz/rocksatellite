@@ -2,3 +2,4 @@
 .venv
 initial-checkpoint/
 config.toml
+/save_models/rcf/validation/

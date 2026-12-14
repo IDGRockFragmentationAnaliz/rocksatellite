@@ -61,7 +61,9 @@ def main():
         batch_size=1,
         accumulation_steps=10,
         num_workers=2,
-        validation_fraction=0.0,
+        validation_fraction=0.1,
+        save_validation_images=True,
+        validation_image_limit=None,  # Все примеры. Для первых пяти укажите 5.
         seed=42,
         learning_rate=1e-6,
         momentum=0.9,
