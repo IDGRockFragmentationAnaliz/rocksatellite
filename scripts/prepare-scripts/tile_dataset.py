@@ -57,6 +57,24 @@ def usable_tile(tile: Sample, min_fraction: float, min_edges: int) -> bool:
     return np.count_nonzero(valid & edges) >= min_edges
 
 
+def iter_source_tiles(paths: dict[str, Path], tiler: Tiler):
+    if paths["image"].suffix.lower() == ".vrt":
+        # Для прежних наборов с PNG зависимость от rasterio не нужна.
+        try:
+            from vrt_tiles import iter_vrt_tiles
+        except ModuleNotFoundError as error:
+            if error.name == "rasterio":
+                raise RuntimeError("Для чтения VRT установите rasterio") from error
+            raise
+        yield from iter_vrt_tiles(paths, tiler)
+        return
+
+    sample = Sample.load_sample(paths, thickness=1)
+    pad_left, pad_top, _, _ = tiler.get_padding(sample)
+    for tile, top, left in tiler.iter_with_coordinates(sample):
+        yield tile, top - pad_top, left - pad_left
+
+
 def tile_source(
     paths: dict[str, Path],
     prefix: str,
@@ -66,18 +84,16 @@ def tile_source(
     root: Path,
     writer,
 ) -> int:
-    sample = Sample.load_sample(paths, thickness=1)
-    pad_left, pad_top, _, _ = tiler.get_padding(sample)
     data = root / "data"
     (data / "mask").mkdir(parents=True, exist_ok=True)
     count = 0
 
-    for tile, top, left in tiler.iter_with_coordinates(sample):
+    for tile, top, left in iter_source_tiles(paths, tiler):
         if not usable_tile(tile, min_fraction, min_edges):
             continue
 
         # Координаты относительно исходного снимка, включая отступы по краям.
-        name = f"{prefix}_y{top - pad_top:05d}_x{left - pad_left:05d}"
+        name = f"{prefix}_y{top:05d}_x{left:05d}"
         image, label = save_tile(tile, data, name)
         mask = data / "mask" / f"{name}.png"
         write_png(tile["mask"].unsqueeze(0), str(mask))

@@ -77,6 +77,7 @@ def main():
         crop_attempts=10,
         gradient_clip_norm=10000.0,
         augment_flips=True,
+        augment_rotations=True,
         save_every_epochs=1,
         device="cuda",
     )

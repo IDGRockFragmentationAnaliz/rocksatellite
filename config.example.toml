@@ -4,6 +4,7 @@ initial-train-manifest = [
     "path/to/database_2/manifest.json"
 ]
 initial-checkpoint-rcf = "initial-checkpoint/rcf_bsds500.pth"
+initial-checkpoint-pidinet = "initial-checkpoint/pidinet_bsds500.pth"
 train-manifest = "D:/Data/train_data/train-manifest.lst"
 
 [tiling]
