@@ -3,3 +3,4 @@
 initial-checkpoint/
 config.toml
 /save_models/rcf/validation/
+/save_models
