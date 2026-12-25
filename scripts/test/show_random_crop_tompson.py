@@ -13,7 +13,7 @@ import shapely
 from matplotlib.collections import LineCollection
 from rasterio.windows import Window
 
-DATA = Path(r"D:\Data\OrthophotoCrack\Thompson_database\data")
+DATA = Path(r"D:\Data\OrthophotoCrack\Bases\Thompson_database\data")
 MAP = DATA / "map_4m.vrt"
 AREA = DATA / "area" / "area.shp"
 LINES = DATA / "lineaments" / "Remotely_Mapped_Lineaments.shp"
